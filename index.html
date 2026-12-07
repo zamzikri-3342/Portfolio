@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zamzikri Zamzuri | Portfolio</title>
+  <meta name="description" content="Portfolio of Zamzikri Zamzuri, Computer Science student at UiTM and web developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-alt: #111a2e;
+      --card: #16213a;
+      --border: #243150;
+      --text: #e5e9f2;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--text); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 110px 0 90px; }
+    .hero .tag {
+      font-family: 'JetBrains Mono', monospace; color: var(--accent);
+      font-size: 0.95rem; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 22px 0 34px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--border); color: var(--text); transition: all .2s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+    .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .btn.primary:hover { background: #7dd3fc; }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    section.alt { background: var(--bg-alt); }
+    .section-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .section-title .num { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 1.1rem; margin-right: 10px; font-weight: 500; }
+    .section-sub { color: var(--muted); margin-bottom: 40px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+    .about-grid p { color: #cbd5e1; margin-bottom: 16px; }
+    .facts { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+    .facts div:last-child { border-bottom: none; }
+    .facts span:first-child { color: var(--muted); }
+    .facts span:last-child { text-align: right; font-weight: 500; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 14px; color: var(--accent); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.08); color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.25); padding: 5px 11px; border-radius: 999px;
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+    .t-item { position: relative; margin-bottom: 28px; }
+    .t-item::before {
+      content: ""; position: absolute; left: -28px; top: 26px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--bg-alt); border: 3px solid var(--accent);
+    }
+    .t-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+    .t-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 4px; }
+    .t-head h3 { font-size: 1.15rem; font-weight: 700; }
+    .t-date { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.85rem; white-space: nowrap; }
+    .t-org { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .t-card ul { padding-left: 18px; color: #cbd5e1; }
+    .t-card li { margin-bottom: 6px; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+      background: rgba(34, 197, 94, 0.15); color: #86efac; padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;
+    }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+    .project {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; transition: all .25s;
+    }
+    .project:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .project .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .project .icon { font-size: 1.8rem; }
+    .project .p-date { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.82rem; }
+    .project h3 { font-size: 1.25rem; margin-bottom: 4px; }
+    .project .p-type { color: var(--accent-2); font-size: 0.88rem; font-weight: 500; margin-bottom: 14px; }
+    .project ul { padding-left: 18px; color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; flex: 1; }
+    .project li { margin-bottom: 6px; }
+
+    /* Education */
+    .edu-grid { display: grid; gap: 20px; }
+    .edu { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+    .edu p.course { color: #cbd5e1; font-size: 0.93rem; margin-top: 10px; }
+    .edu p.course strong { color: var(--text); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+    .contact .btns { justify-content: center; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0 60px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">&lt;zamzikri<span>/</span>&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <p class="tag">Hi, my name is</p>
+      <h1>Zamzikri Zamzuri.<br><span class="grad">I build for the web.</span></h1>
+      <p class="lead">
+        Final-year Computer Science student at Universiti Teknologi MARA (UiTM), currently interning at
+        ECS Fin Inc. I work across PHP, Java (JSP/Servlets/Struts), JavaScript and SQL, and I'm building
+        DriveSmart, a rule-based car recommendation and financial assessment platform.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a class="btn" href="https://github.com/zamzikri-3342" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/zamzikri-zamzuri/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="container">
+      <h2 class="section-title"><span class="num">01.</span>About Me</h2>
+      <p class="section-sub">A little background.</p>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a Computer Science student at UiTM Shah Alam with hands-on experience in web development,
+            enterprise Java and IT support. My journey started with a Diploma in Computer Science at UiTM Segamat,
+            followed by an internship as a Junior Web Designer, where I built responsive pages for banks such as
+            Maybank, BPMB and Alliance Bank.
+          </p>
+          <p>
+            Since then I've supported critical hospital systems at Hospital Sungai Buloh, and I'm now interning at
+            ECS Fin Inc., working with the IMS suite, an enterprise payment and SWIFT messaging platform used by banks.
+          </p>
+          <p>
+            I enjoy building practical systems, from rule-based expert systems to deep learning apps, and I'm
+            always looking to learn something new.
+          </p>
+        </div>
+        <div class="facts">
+          <div><span>Location</span><span>Selangor, Malaysia</span></div>
+          <div><span>Studying</span><span>B.Sc. Computer Science (Hons.)</span></div>
+          <div><span>University</span><span>UiTM Shah Alam</span></div>
+          <div><span>Currently</span><span>Intern @ ECS Fin Inc.</span></div>
+          <div><span>Focus</span><span>Web &amp; Enterprise Java</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title"><span class="num">02.</span>Technical Skills</h2>
+      <p class="section-sub">Languages, frameworks and tools I work with.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span>
+            <span class="chip">PHP</span><span class="chip">C++</span><span class="chip">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Web &amp; Backend</h3>
+          <div class="chips">
+            <span class="chip">JSP</span><span class="chip">Servlets</span><span class="chip">JDBC</span>
+            <span class="chip">Struts</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">XML</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Bootstrap</span><span class="chip">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Databases</h3>
+          <div class="chips">
+            <span class="chip">Oracle Database</span><span class="chip">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Tools</h3>
+          <div class="chips">
+            <span class="chip">GitHub</span><span class="chip">Eclipse IDE</span><span class="chip">VS Code</span>
+            <span class="chip">Apache Tomcat</span><span class="chip">Jupyter Notebook</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Concepts</h3>
+          <div class="chips">
+            <span class="chip">OOP</span><span class="chip">MVC</span><span class="chip">Exception Handling</span>
+            <span class="chip">Multithreading</span><span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Also Familiar With</h3>
+          <div class="chips">
+            <span class="chip">Scheme</span><span class="chip">Prolog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="container">
+      <h2 class="section-title"><span class="num">03.</span>Work Experience</h2>
+      <p class="section-sub">Where I've worked so far.</p>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-card">
+            <div class="t-head">
+              <h3>Intern <span class="badge">Current</span></h3>
+              <span class="t-date">Sep 2026 – Present</span>
+            </div>
+            <p class="t-org">ECS Fin Inc. · KL City Centre, Kuala Lumpur</p>
+            <ul>
+              <li>Trained on ECS Fin's IMS suite (IMS Gateway and IMS Payments), an enterprise payment and SWIFT messaging platform used by banks.</li>
+              <li>Learned and applied JSP, Jakarta Servlets and Apache Struts 1 in the framework's Gateway module.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-card">
+            <div class="t-head">
+              <h3>IT Support</h3>
+              <span class="t-date">Apr 2024 – Oct 2024</span>
+            </div>
+            <p class="t-org">Aexis Technologies Sdn Bhd · Hospital Sungai Buloh, Selangor</p>
+            <ul>
+              <li>Acted as the primary point of contact for technical issues, resolving hardware (PCs, printers, scanners) and software malfunctions to ensure zero downtime in critical medical departments.</li>
+              <li>Provided first-level support for the Hospital Information System (EHIS), managing user accounts, resetting credentials, and ensuring secure access to patient data.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-card">
+            <div class="t-head">
+              <h3>Junior Web Designer (Internship)</h3>
+              <span class="t-date">Aug 2023 – Mar 2024</span>
+            </div>
+            <p class="t-org">Webse Sdn Bhd · Cheras, Kuala Lumpur</p>
+            <ul>
+              <li>Developed and maintained responsive web pages for Maybank, BPMB, and Alliance Bank.</li>
+              <li>Utilized Liferay and Kentico CMS for website content management.</li>
+              <li>Created technical documentation and user manuals for client handovers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title"><span class="num">04.</span>Projects</h2>
+      <p class="section-sub">Things I've built.</p>
+      <div class="projects-grid">
+        <article class="project">
+          <div class="p-top"><span class="icon">🚗</span><span class="p-date">Apr 2026</span></div>
+          <h3>DriveSmart</h3>
+          <p class="p-type">Car Recommendation &amp; Financial Assessment Platform · Final Year Project</p>
+          <ul>
+            <li>Web-based car recommendation and financial assessment platform using a Forward Chaining rule-based system.</li>
+            <li>Recommends cars based on user preferences, affordability, Debt Service Ratio (DSR), and CCRIS/CTOS financial assessment.</li>
+            <li>CRUD modules for car data management, with a MySQL database for vehicle information and recommendation rules.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">MySQL</span>
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span>
+          </div>
+        </article>
+        <article class="project">
+          <div class="p-top"><span class="icon">🍅</span><span class="p-date">Jun 2026</span></div>
+          <h3>Tomato Disease Classification System</h3>
+          <p class="p-type">Deep Learning Plant Disease Detection · Group Assignment (Image Processing)</p>
+          <ul>
+            <li>Image classifier using Transfer Learning with a pre-trained MobileNetV2 backbone to detect tomato leaf diseases from photos.</li>
+            <li>Two-phase training: frozen base training, then fine-tuning the last 30 layers at a reduced learning rate to improve accuracy without overfitting.</li>
+            <li>Full data pipeline with corrupted-image filtering, augmentation, and a reproducible train/val/test split.</li>
+            <li>Evaluated with precision, recall, F1-score, accuracy and confusion matrices (scikit-learn, Seaborn).</li>
+            <li>Interactive Streamlit app for real-time leaf image upload and prediction, with confidence thresholding and per-class probabilities.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">TensorFlow/Keras</span>
+            <span class="chip">Streamlit</span><span class="chip">scikit-learn</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="alt">
+    <div class="container">
+      <h2 class="section-title"><span class="num">05.</span>Education &amp; Leadership</h2>
+      <p class="section-sub">Academic background and activities.</p>
+      <div class="edu-grid">
+        <div class="edu">
+          <div class="t-head">
+            <h3>Bachelor of Computer Science (Hons.)</h3>
+            <span class="t-date">2024 – Present</span>
+          </div>
+          <p class="t-org">Universiti Teknologi MARA (UiTM) · Shah Alam, Selangor</p>
+          <p class="course"><strong>Relevant coursework:</strong> Artificial Intelligence Algorithms, Principles of Operating Systems, Data Structures, Principles of Compilers, Software Engineering, Enterprise Programming, Computer Security, Algorithm Analysis and Design, Database Engineering</p>
+        </div>
+        <div class="edu">
+          <div class="t-head">
+            <h3>Diploma in Computer Science</h3>
+            <span class="t-date">2021 – 2024</span>
+          </div>
+          <p class="t-org">Universiti Teknologi MARA (UiTM) · Segamat, Johor</p>
+          <p class="course"><strong>Relevant coursework:</strong> Introduction to Algorithm Design and Development, Object Oriented Programming, Fundamentals of Data Structures, Fundamentals of Operating Systems, Introduction to Database Management, Introduction to Web and Mobile Application, Information System Development, Introduction to Data Communication and Networking</p>
+        </div>
+        <div class="edu">
+          <div class="t-head">
+            <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+            <span class="t-date">2016 – 2020</span>
+          </div>
+          <p class="t-org">SMK Serendah · Serendah, Selangor · 5A, 2B, 2C</p>
+        </div>
+        <div class="edu">
+          <div class="t-head">
+            <h3>Treasurer, Ikatan Mahasiswa Pragmatik (IMAP)</h3>
+            <span class="t-date">Nov 2024 – Nov 2025</span>
+          </div>
+          <p class="t-org">UiTM</p>
+          <ul style="padding-left:18px;color:#cbd5e1;font-size:0.95rem;">
+            <li>Managed the association's budget, monitored expenditures, and prepared financial reports in line with university procedures.</li>
+            <li>Worked with the executive committee to allocate funds for student programs, workshops, and engagement initiatives.</li>
+            <li>Coordinated with university administration and external vendors on event logistics, approvals, and financial documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title"><span class="num">06.</span>Get In Touch</h2>
+      <p>I'm open to opportunities in web development and software engineering. Feel free to reach out!</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:zamzikri3342@gmail.com">✉ zamzikri3342@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/zamzikri-zamzuri/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/zamzikri-3342" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Zamzikri Zamzuri · Built with HTML &amp; CSS, hosted on GitHub Pages</div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
