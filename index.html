@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zamzikri Zamzuri | Portfolio</title>
   <meta name="description" content="Portfolio of Zamzikri Zamzuri, Computer Science student at UiTM and web developer.">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,8 +26,57 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
+      --body-text: #cbd5e1;
+      --nav-bg: rgba(11, 17, 32, 0.85);
+      --chip-bg: rgba(56, 189, 248, 0.08);
+      --chip-text: #bae6fd;
+      --chip-border: rgba(56, 189, 248, 0.25);
+      --badge-bg: rgba(34, 197, 94, 0.15);
+      --badge-text: #86efac;
+      --btn-primary-text: #0b1120;
+      --btn-primary-hover: #7dd3fc;
+      --shadow: rgba(0, 0, 0, 0.35);
       --radius: 14px;
+      color-scheme: dark;
     }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-alt: #eef2f7;
+      --card: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --body-text: #334155;
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --chip-bg: rgba(2, 132, 199, 0.08);
+      --chip-text: #075985;
+      --chip-border: rgba(2, 132, 199, 0.25);
+      --badge-bg: rgba(22, 163, 74, 0.12);
+      --badge-text: #15803d;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #0369a1;
+      --shadow: rgba(15, 23, 42, 0.12);
+      color-scheme: light;
+    }
+    body, nav, section, .facts, .skill-card, .t-card, .project, .edu, .chip, .btn {
+      transition: background-color .3s, color .3s, border-color .3s;
+    }
+
+    /* Theme toggle */
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      transition: border-color .2s, transform .2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: rotate(15deg); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .sun { display: none; }
+    [data-theme="light"] .theme-toggle .sun { display: block; }
+    [data-theme="light"] .theme-toggle .moon { display: none; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -35,7 +92,7 @@
     /* Nav */
     nav {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(11, 17, 32, 0.85);
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -65,8 +122,8 @@
       border: 1px solid var(--border); color: var(--text); transition: all .2s;
     }
     .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
-    .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
-    .btn.primary:hover { background: #7dd3fc; }
+    .btn.primary { background: var(--accent); color: var(--btn-primary-text); border-color: var(--accent); }
+    .btn.primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
     .btn svg { width: 18px; height: 18px; }
 
     /* Sections */
@@ -78,7 +135,7 @@
 
     /* About */
     .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
-    .about-grid p { color: #cbd5e1; margin-bottom: 16px; }
+    .about-grid p { color: var(--body-text); margin-bottom: 16px; }
     .facts { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
     .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
     .facts div:last-child { border-bottom: none; }
@@ -92,8 +149,8 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
-      background: rgba(56, 189, 248, 0.08); color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.25); padding: 5px 11px; border-radius: 999px;
+      background: var(--chip-bg); color: var(--chip-text);
+      border: 1px solid var(--chip-border); padding: 5px 11px; border-radius: 999px;
     }
 
     /* Timeline */
@@ -109,11 +166,11 @@
     .t-head h3 { font-size: 1.15rem; font-weight: 700; }
     .t-date { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.85rem; white-space: nowrap; }
     .t-org { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
-    .t-card ul { padding-left: 18px; color: #cbd5e1; }
+    .t-card ul { padding-left: 18px; color: var(--body-text); }
     .t-card li { margin-bottom: 6px; }
     .badge {
       display: inline-block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
-      background: rgba(34, 197, 94, 0.15); color: #86efac; padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;
+      background: var(--badge-bg); color: var(--badge-text); padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;
     }
 
     /* Projects */
@@ -122,19 +179,19 @@
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 28px; display: flex; flex-direction: column; transition: all .25s;
     }
-    .project:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .project:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 30px var(--shadow); }
     .project .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .project .icon { font-size: 1.8rem; }
     .project .p-date { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.82rem; }
     .project h3 { font-size: 1.25rem; margin-bottom: 4px; }
     .project .p-type { color: var(--accent-2); font-size: 0.88rem; font-weight: 500; margin-bottom: 14px; }
-    .project ul { padding-left: 18px; color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; flex: 1; }
+    .project ul { padding-left: 18px; color: var(--body-text); font-size: 0.95rem; margin-bottom: 18px; flex: 1; }
     .project li { margin-bottom: 6px; }
 
     /* Education */
     .edu-grid { display: grid; gap: 20px; }
     .edu { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
-    .edu p.course { color: #cbd5e1; font-size: 0.93rem; margin-top: 10px; }
+    .edu p.course { color: var(--body-text); font-size: 0.93rem; margin-top: 10px; }
     .edu p.course strong { color: var(--text); }
 
     /* Contact */
@@ -158,14 +215,20 @@
   <nav>
     <div class="container">
       <a href="#" class="logo">&lt;zamzikri<span>/</span>&gt;</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -205,18 +268,27 @@
       <div class="about-grid">
         <div>
           <p>
-            I'm a Computer Science student at UiTM Shah Alam with hands-on experience in web development,
-            enterprise Java and IT support. My journey started with a Diploma in Computer Science at UiTM Segamat,
-            followed by an internship as a Junior Web Designer, where I built responsive pages for banks such as
-            Maybank, BPMB and Alliance Bank.
+            I'm a Computer Science student pursuing a Bachelor of Computer Science (Hons.) at Universiti Teknologi
+            MARA (UiTM) Shah Alam, with hands-on experience in web development, enterprise Java applications, and
+            IT support.
           </p>
           <p>
-            Since then I've supported critical hospital systems at Hospital Sungai Buloh, and I'm now interning at
-            ECS Fin Inc., working with the IMS suite, an enterprise payment and SWIFT messaging platform used by banks.
+            My journey began with a Diploma in Computer Science at UiTM Segamat, followed by an internship as a
+            Junior Web Designer, where I developed responsive web pages, maintained client websites, updated website
+            content and documents, and gained practical experience with content management systems (CMS) such as
+            Liferay and Kentico.
           </p>
           <p>
-            I enjoy building practical systems, from rule-based expert systems to deep learning apps, and I'm
-            always looking to learn something new.
+            I later gained experience supporting critical hospital systems at Hospital Sungai Buloh. Currently, I'm
+            interning at ECS Fin Inc., where I'm learning about the IMS enterprise payment platform, including its
+            software framework, Java development, and SWIFT financial messaging used in banking systems.
+          </p>
+          <p>
+            For my final-year project, I developed DriveSmart, a web-based car recommendation system that helps users
+            explore suitable vehicles based on their preferences and financial considerations. The project combines
+            web development with rule-based recommendations and financial assessment to provide a more practical
+            approach to car selection. You can explore the live application here:
+            <a href="https://zamzikridrivesmart.free.nf/" target="_blank" rel="noopener">zamzikridrivesmart.free.nf</a>.
           </p>
         </div>
         <div class="facts">
@@ -379,8 +451,8 @@
   <!-- EDUCATION -->
   <section id="education" class="alt">
     <div class="container">
-      <h2 class="section-title"><span class="num">05.</span>Education &amp; Leadership</h2>
-      <p class="section-sub">Academic background and activities.</p>
+      <h2 class="section-title"><span class="num">05.</span>Education</h2>
+      <p class="section-sub">Academic background.</p>
       <div class="edu-grid">
         <div class="edu">
           <div class="t-head">
@@ -397,25 +469,6 @@
           </div>
           <p class="t-org">Universiti Teknologi MARA (UiTM) · Segamat, Johor</p>
           <p class="course"><strong>Relevant coursework:</strong> Introduction to Algorithm Design and Development, Object Oriented Programming, Fundamentals of Data Structures, Fundamentals of Operating Systems, Introduction to Database Management, Introduction to Web and Mobile Application, Information System Development, Introduction to Data Communication and Networking</p>
-        </div>
-        <div class="edu">
-          <div class="t-head">
-            <h3>Sijil Pelajaran Malaysia (SPM)</h3>
-            <span class="t-date">2016 – 2020</span>
-          </div>
-          <p class="t-org">SMK Serendah · Serendah, Selangor · 5A, 2B, 2C</p>
-        </div>
-        <div class="edu">
-          <div class="t-head">
-            <h3>Treasurer, Ikatan Mahasiswa Pragmatik (IMAP)</h3>
-            <span class="t-date">Nov 2024 – Nov 2025</span>
-          </div>
-          <p class="t-org">UiTM</p>
-          <ul style="padding-left:18px;color:#cbd5e1;font-size:0.95rem;">
-            <li>Managed the association's budget, monitored expenditures, and prepared financial reports in line with university procedures.</li>
-            <li>Worked with the executive committee to allocate funds for student programs, workshops, and engagement initiatives.</li>
-            <li>Coordinated with university administration and external vendors on event logistics, approvals, and financial documentation.</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -438,6 +491,25 @@
     <div class="container">© <span id="year"></span> Zamzikri Zamzuri · Built with HTML &amp; CSS, hosted on GitHub Pages</div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function updateLabel() {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+        btn.title = 'Switch to ' + next + ' mode';
+      }
+      updateLabel();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        updateLabel();
+      });
+    })();
+  </script>
 </body>
 </html>
